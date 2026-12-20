@@ -16,9 +16,25 @@ footer{margin-top:4vh}
 #faces{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 #faces button{font-size:26px;padding:0;width:48px}
 #faces [aria-pressed=true]{outline:3px solid #285ca4}
+
+dialog:has(.tabs){width:min(680px,96%);padding:20px}
+.tabs,.days{display:flex;gap:5px;margin:8px 0 16px}
+.tabs button,.days button{flex:1;min-width:0;padding:4px;font-size:16px;border-radius:14px}
+.days button{font-size:14px;background:white;border:1px solid #d5e3ee}
+.days b{display:block;font-size:19px}
+dialog button.active{background:#23385a;color:white}
+.meal{text-align:left;width:100%;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px}
+.meal small,.stock small{display:block;font-weight:600;font-size:15px;margin-bottom:3px}
+.meal strong{font-size:28px}.meal span{flex:1}
+.meal em{font-style:normal;font-size:14px}
+.stock{padding:10px 0;border-bottom:1px solid #d8e5f2}
+#sync{margin-top:16px;color:#526582}#sync p{font-size:16px;margin:4px 0}
+.recipe{background:#f4f8fb;padding:16px;border-radius:16px;line-height:1.5}
+#problem{color:#a32b1d}
+@media(max-width:520px){dialog:has(.tabs){padding:12px}.tabs button{font-size:14px}.days button{font-size:12px;padding:2px}.meal{gap:8px;padding:10px}.meal em{display:none}.stock{gap:4px}}
 </style>
 <div id=scene><div class=cloud></div><div class=cloud></div>
 <svg viewBox="0 0 1200 160" preserveAspectRatio="none"><path fill="#a9dc97" d="M0 10Q230 18 530 147Q880 33 1200 18V160H0"/><path fill="#80cb98" d="M0 95Q260 27 680 130Q1030 74 1200 77V160H0"/><path fill="#bae88d" d="M0 63Q420 199 820 112Q1100 40 1200 60V160H0"/><g id=flowers></g></svg></div>
 <div id=warn></div><header><b id=logo>Sunny Steps</b><time></time><nav><button onclick="parents()"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0114 0v2M16 4q7 4 0 7m1 3q5 1 5 7"/></svg>Parents</button><button aria-label="Settings" onclick="settings()"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M10 2h4l1 3 2 1 3-.4 2 4-2 2v2l2 2-2 4-3-1-2 1-1 3h-4l-1-3-2-1-3 1-2-4 2-2v-2l-2-2 2-4 3 .4 2-1Z"/><circle cx="12" cy="12" r="3"/></svg></button></nav></header>
 <main><button id=title onclick="choose()"></button><div id=range></div><nav id="kids" aria-label="Choose a child"></nav><section></section><footer aria-live=polite></footer></main><dialog></dialog>
-<script src=art.js></script><script src=app.js></script></html>
+<script src=art.js></script><script src=kitchen.js></script><script src=app.js></script></html>

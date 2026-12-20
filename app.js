@@ -86,6 +86,7 @@ function progress(){
 }
 function toggleTask(i){
  const t=current.tasks[i];t[2][state.selected]=!t[2][state.selected];save()
+ if(t[2][state.selected])chime(countDone(current,state.selected)===current.tasks.length)
  $('section').children[i].setAttribute('aria-pressed',t[2][state.selected]);progress()
 }
 function show(title,body){
@@ -94,8 +95,8 @@ function show(title,body){
  modal.scrollTop=0
 }
 function choose(){show('Choose routine',plans.map((p,i)=>`<button class="wide ${p===current?'primary':''}" onclick="manual=plans[${i}];modal.close();tick(true)">${esc(p.name)} · ${span(p)}</button>`).join('')+'<button class=wide onclick="manual=null;modal.close();tick(true)">Follow the clock</button><p>Manual choices last until the next schedule change.</p>')}
-function parents(){show('Parent view',plans.map(p=>`<h3>${esc(p.name)}</h3>${span(p)}<p>${esc(p.notes)||'No notes yet.'}</p>`).join('')+'<button class="primary wide" onclick="settings()">Edit routines & notes</button>')}
-function settings(){show('Settings','<h3>Kids</h3>'+kids.map((k,i)=>`<button class=wide onclick="editKid(${i})">${k.face} ${esc(k.name)} · Edit</button>`).join('')+'<button class="primary wide" onclick="editKid(-1)">+ Add kid</button><h3>Shared routines</h3><p>Choose a routine to edit its times, checklist and parent notes.</p>'+plans.map((p,i)=>`<button class=wide onclick="edit(${i})">${esc(p.name)} · ${span(p)}</button>`).join('')+'<button class="primary wide" onclick="edit(-1)">+ Add routine</button><p>Saved on this browser only. Checks reset at midnight. Between routines the board shows the next one.</p>')}
+function routineNotes(){show('Routine notes',parentTabs('Notes')+plans.map(p=>`<h3>${esc(p.name)}</h3>${span(p)}<p>${esc(p.notes)||'No notes yet.'}</p>`).join('')+'<button class="primary wide" onclick="settings()">Edit routines & notes</button>')}
+function settings(){show('Settings','<button class=wide aria-pressed="'+(state.sound!==false)+'" onclick="toggleSound(this)">Sound effects · '+(state.sound===false?'Off':'On')+'</button><h3>Kids</h3>'+kids.map((k,i)=>`<button class=wide onclick="editKid(${i})">${k.face} ${esc(k.name)} · Edit</button>`).join('')+'<button class="primary wide" onclick="editKid(-1)">+ Add kid</button><h3>Shared routines</h3><p>Choose a routine to edit its times, checklist and parent notes.</p>'+plans.map((p,i)=>`<button class=wide onclick="edit(${i})">${esc(p.name)} · ${span(p)}</button>`).join('')+'<button class="primary wide" onclick="edit(-1)">+ Add routine</button><p>Saved on this browser only. Checks reset at midnight. Between routines the board shows the next one.</p>')}
 function edit(i){
  const editDay=state.day
  draft=i<0?{name:'',start:'15:00',end:'16:00',notes:'',tasks:[['','Star',[]]]}:JSON.parse(JSON.stringify(plans[i]))
@@ -119,3 +120,4 @@ function rows(){
 function removePlan(i){if(confirm('Delete this routine and its notes?')){plans.splice(i,1);finish()}}
 function finish(){manual=null;save();tick(true);settings()}
 tick();setInterval(()=>tick(),1000);document.addEventListener('visibilitychange',()=>tick())
+startKitchen()
